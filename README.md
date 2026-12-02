@@ -1,5 +1,10 @@
 # F1 Strategy Engine
 
+
+
+https://github.com/user-attachments/assets/e1dc909a-3c81-4bae-a1ce-7f544ad4d378
+
+
 [![CI](https://github.com/rmr2024/F1-Strategy-Predictor/actions/workflows/ci.yml/badge.svg)](https://github.com/rmr2024/F1-Strategy-Predictor/actions/workflows/ci.yml)
 
 This project covers three parts of race-strategy work:
