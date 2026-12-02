@@ -23,3 +23,7 @@ fastf1_cache/
 .DS_Store
 .idea/
 .vscode/
+# generated data and model artifacts
+/data/
+/artifacts/
+*.parquet
