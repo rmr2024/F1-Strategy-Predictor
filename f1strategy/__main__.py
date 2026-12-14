@@ -35,9 +35,12 @@ def _write_json(obj, name):
 
 
 def cmd_ingest(a):
-    from f1strategy.data.ingest import ingest
+    from f1strategy.data.ingest import IngestBlocked, ingest
     years = range(a.years[0], a.years[-1] + 1)
-    df = ingest(years, force=a.force)
+    try:
+        df = ingest(years, force=a.force)
+    except IngestBlocked as exc:
+        raise SystemExit(f"Ingest stopped: {exc}") from None
     print(f"{len(df):,} laps from {df['Year'].nunique()} seasons, "
           f"{df.groupby(['Year', 'Round']).ngroups} races -> {config.LAPS_PATH}")
 

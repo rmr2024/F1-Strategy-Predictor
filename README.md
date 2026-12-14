@@ -142,6 +142,16 @@ Two findings from this validation changed the tyre model:
 ### Real races (2019–2024, test season 2024)
 Running `python -m f1strategy all --test-year 2024` after `ingest` writes `artifacts/metrics.json` and `artifacts/backtest.json` and redraws the figures above from real data.
 
+**Not run yet: real timing data now needs an F1 sign-in.** Formula 1's timing API answers HTTP 401 without a signed-in account (checked 2026-12-14), and FastF1 3.10 returns no lap data without one. Sign in once with FastF1, then ingest:
+
+```bash
+python -m fastf1 auth f1tv --authenticate
+python -m f1strategy ingest --years 2019 2024
+python -m f1strategy all --test-year 2024
+```
+
+Without a sign-in, `ingest` stops after the first 3 races that return no data and prints these steps. If FastF1's own limit of 500 requests an hour is reached, it keeps every race saved so far and stops; rerunning it resumes from there. The results above are from synthetic races only, so no real-race numbers are reported yet.
+
 ## Limitations and next steps
 - **Single-car simulator.** It has no traffic, no track-position cost and no undercut or overcut between specific cars. The next step is a multi-car simulation with overtaking probability as a function of pace difference.
 - **Linear tyre wear.** The model has no tyre "cliff" and no track evolution (the track getting faster as rubber builds up, which makes degradation look smaller). Possible fixes are a quadratic or piecewise wear term and a race-level track-evolution effect.
@@ -160,7 +170,7 @@ f1strategy/
   evaluation/            backtest.py, report.py (figures)
   __main__.py            CLI: ingest | synth | train | backtest | report | all
 app.py, app_ui/          Streamlit app (Pit Wall, Strategy Lab, Tyre Model, Model Report, 3D Track)
-tests/                   leakage, ground-truth recovery, simulator correctness
+tests/                   leakage, ground-truth recovery, simulator correctness, ingest control flow
 ```
 
 Requires Python 3.10+. Data © Formula One World Championship Ltd, accessed through [FastF1](https://github.com/theOehrly/Fast-F1); this is an unofficial project.
